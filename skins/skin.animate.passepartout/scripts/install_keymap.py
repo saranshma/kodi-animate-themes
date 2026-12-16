@@ -76,8 +76,12 @@ if xbmcvfs.exists(TMDBH):
     with xbmcvfs.File(TMDBH) as f:
         code = f.read()
     if OLD in code:
-        with xbmcvfs.File(TMDBH, "w") as f:
+        # whole or not at all: a crash mid-write must not leave TMDb Helper with half a file
+        import os
+        real = xbmcvfs.translatePath(TMDBH)
+        with open(real + ".pp-new", "w", encoding="utf-8") as f:
             f.write(code.replace(OLD, NEW))
+        os.replace(real + ".pp-new", real)
         xbmc.log("Passe-partout Custom: patched TMDb Helper's colour fade", xbmc.LOGINFO)
     elif NEW not in code:
         xbmc.log("Passe-partout Custom: TMDb Helper's colour fade changed upstream, not patched", xbmc.LOGWARNING)

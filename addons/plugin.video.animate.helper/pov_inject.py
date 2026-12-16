@@ -108,8 +108,7 @@ def undo(edits_by_file):
         for e in edits:
             new_text = new_text.replace(e[1], e[0])
         if new_text != text:
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(new_text)
+            write(path, new_text)
             done.append(rel + " (old edit undone)")
     return done
 
@@ -125,10 +124,10 @@ def patch():
     if HOOK_MARK in text:
         # a line added by this helper under its old id (plugin.video.ppgrid, before Animate Themes) loads the fixes
         # from there: point it here
-        old = "addons/plugin.video." + "ppgrid"
-        if old not in text:
+        old = "plugin.video." + "ppgrid"
+        if "addons/" + old not in text:
             return []
-        write(path, text.replace(old, "addons/plugin.video.animate.helper"))
+        write(path, text.replace(old, "plugin.video.animate.helper"))
         return ["router.py (hooks moved from the old helper)"]
     done = undo(OLD_EDITS2) + undo(OLD_EDITS)
     write(path, HOOK + text)

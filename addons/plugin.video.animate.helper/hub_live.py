@@ -17,6 +17,7 @@ import hashlib
 import json
 import os
 import re
+import time
 import urllib.request
 
 import xbmc
@@ -34,6 +35,7 @@ COVER = re.compile(r"^(https://cdn\.xperience-app\.com/covers/)([^/]+)/([a-z_]+)
 RECENT = re.compile(r"recs_recent_(\d+)_(?:(director|writer)_)?(movies|series)$")
 PERSONAL, LINES = 10, 40
 TYPES = {"movie": "Movies", "series": "Series"}
+FOUND_FOR, MISSING_FOR = 30 * 86400, 3 * 86400   # how long an art lookup is trusted: found, not found (seconds)
 pending = False             # a new Includes_HomeHub.xml waits for the skin to reload
 
 
@@ -49,16 +51,22 @@ def feed():
 
 
 def exists(url, memo):
-    if url not in memo:
-        try:
-            req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "Kodi"})
-            with urllib.request.urlopen(req, timeout=8) as r:
-                memo[url] = r.status == 200
-        except Exception as e:
-            if getattr(e, "code", 0) not in (403, 404):
-                return False                # no answer: try again next time
-            memo[url] = False
-    return memo[url]
+    """Is there art at url? memo["old"]: the last sync's answers (url: [found, when]), trusted for a while, so a logo
+    Xperience adds later still shows; memo["new"]: this sync's, the only ones kept (urls no longer asked for drop out)"""
+    if url not in memo["new"]:
+        known = memo["old"].get(url)
+        if isinstance(known, list) and time.time() - known[1] < (FOUND_FOR if known[0] else MISSING_FOR):
+            memo["new"][url] = known
+        else:
+            try:
+                req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "Kodi"})
+                with urllib.request.urlopen(req, timeout=8) as r:
+                    memo["new"][url] = [r.status == 200, time.time()]
+            except Exception as e:
+                if getattr(e, "code", 0) not in (403, 404):
+                    return False                # no answer: try again next time
+                memo["new"][url] = [False, time.time()]
+    return memo["new"][url][0]
 
 
 def art(cover, shipped, memo):
@@ -246,13 +254,13 @@ def sync():
     manifest = hub.xp_get("manifest.json", 0) or {}
     names = {f'{c["id"]}|{c["type"]}': c.get("name", "") for c in manifest.get("catalogs", [])}
     d = load() or {}
-    memo = d.get("memo", {})
+    memo = {"old": d.get("memo") or {}, "new": {}}
     lines, personal = lines_of(widgets, names, shipped, memo)
     if not lines:
         return "layout empty"
     text = {f"{ln['row'][0]}|{ln['row'][1]}": titles(*ln["row"]) for ln in lines if ln.get("row")}
     old = d.get("titles", {})
-    d = {"lines": lines, "personal": personal, "titles": {k: v or old.get(k, []) for k, v in text.items()}, "memo": memo}
+    d = {"lines": lines, "personal": personal, "titles": {k: v or old.get(k, []) for k, v in text.items()}, "memo": memo["new"]}
     new = build(d)
     with open(LAYOUT + ".new", "w", encoding="utf-8") as f:
         json.dump(d, f)
