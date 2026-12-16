@@ -26,7 +26,7 @@ rm -rf "$TMP"
 # window 1160, which in Six Degrees is the map
 case "$SKIN" in
   skin.animate.sixdegrees) ssh -o BatchMode=yes "root@$HOST" 'rm -f /storage/.kodi/userdata/keymaps/nocturne_ok.xml' ;;
-  skin.animate.passepartout) ssh -o BatchMode=yes "root@$HOST" 'rm -f /storage/.kodi/userdata/keymaps/sixdegrees_home.xml' ;;
+  skin.animate.passepartout|skin.animate.nocturne) ssh -o BatchMode=yes "root@$HOST" 'rm -f /storage/.kodi/userdata/keymaps/sixdegrees_home.xml' ;;
 esac
 # POV loads Six Degrees Custom's fixes (plugin.video.animate.helper/pov_inject.py; the grid helper also checks on every call)
 ssh -o BatchMode=yes "root@$HOST" 'f=/storage/.kodi/addons/plugin.video.animate.helper/pov_inject.py; [ -f $f ] && python3 $f >/dev/null || true'
