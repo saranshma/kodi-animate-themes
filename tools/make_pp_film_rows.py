@@ -18,6 +18,11 @@ from xml.sax.saxutils import escape as X
 
 OUT = Path(__file__).resolve().parent.parent / "skins/skin.animate.passepartout/1080i/Includes_PovFilmRows.xml"
 POV = "plugin://plugin.video.pov/?mode=build_movie_list&action="
+HELPER = "plugin://plugin.video.animate.helper/?mode=build_movie_list&action="
+# Continue watching comes through the helper, from the service chosen in Skin settings (watching.py); cw= changes
+# with that choice, so the row loads again
+CW_ROWS = {"in_progress_movies"}
+CW = "&cw=$INFO[Window(Home).Property(animate.cw.id)]"
 
 # (title, POV action, may be empty)
 ROWS = [
@@ -48,12 +53,14 @@ def rid(i):
 
 
 def url(i):
+    if ROWS[i][1] in CW_ROWS:
+        return HELPER + ROWS[i][1] + CW
     return POV + ROWS[i][1]
 
 
 def grid_url(i):
     """View all: the same list from the grid helper (small posters, 20 a page)."""
-    return "plugin://plugin.video.animate.helper/?mode=build_movie_list&action=" + ROWS[i][1]
+    return HELPER + ROWS[i][1] + (CW if ROWS[i][1] in CW_ROWS else "")
 
 
 def loaded(i):

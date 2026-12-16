@@ -53,8 +53,9 @@
 		<value>Trending this week</value>
 	</variable>
 	<variable name="Home_ContinuePath">
-		<value condition="$EXP[Home_Series] + $EXP[Home_RoomReady]">plugin://plugin.video.pov/?mode=build_next_episode</value>
-		<!-- custom: Films has its own list rows now -->
+		<value condition="$EXP[Home_Series] + $EXP[Home_RoomReady]">plugin://plugin.video.animate.helper/?mode=build_next_episode&amp;cw=$INFO[Window(Home).Property(animate.cw.id)]</value>
+		<!-- custom: Films has its own list rows now. Next up comes through the helper, from the service chosen in
+		     Skin settings (watching.py); cw= changes with that choice, so the row loads again -->
 	</variable>
 	<variable name="Home_RoomPath">
 		<value condition="$EXP[Home_Series] + $EXP[Home_ExhibitionReady]">plugin://plugin.video.pov/?mode=build_tvshow_list&amp;action=tmdb_tv_trending</value>

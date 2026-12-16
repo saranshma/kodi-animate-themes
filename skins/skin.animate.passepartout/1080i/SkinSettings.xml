@@ -329,6 +329,16 @@
 					<onclick condition="String.IsEqual(Skin.String(passepartout.exhibition),recent)">Skin.SetString(passepartout.exhibition,random)</onclick>
 					<onclick condition="String.IsEqual(Skin.String(passepartout.exhibition),random)">Skin.SetString(passepartout.exhibition,best)</onclick>
 				</control>
+				<!-- custom: where Continue watching / Next up come from (the helper: watching.py) -->
+				<control type="button" id="9122">
+					<width>1120</width>
+					<height>76</height>
+					<font>body_28</font>
+					<textoffsetx>28</textoffsetx>
+					<texturenofocus border="0,0,0,2" colordiffuse="$VAR[C_rule_row]">pp/underline.png</texturenofocus>
+					<label>Continue watching from</label>
+					<onclick>RunPlugin(plugin://plugin.video.animate.helper/?mode=cw_source)</onclick>
+				</control>
 			</control>
 		<control type="label">
 			<left>680</left>
@@ -351,6 +361,28 @@
 			<textcolor>$VAR[PaperColor]</textcolor>
 			<label>$VAR[SS_Value_9121]</label>
 			<visible>Control.HasFocus(9121)</visible>
+		</control>
+		<control type="label">
+			<left>680</left>
+			<top>416</top>
+			<width>1092</width>
+			<height>76</height>
+			<align>right</align>
+			<font>cap_20</font>
+			<textcolor>$VAR[C_ink2]</textcolor>
+			<label>$INFO[Window(Home).Property(animate.cw.source)]</label>
+			<visible>!Control.HasFocus(9122)</visible>
+		</control>
+		<control type="label">
+			<left>680</left>
+			<top>416</top>
+			<width>1092</width>
+			<height>76</height>
+			<align>right</align>
+			<font>cap_20</font>
+			<textcolor>$VAR[PaperColor]</textcolor>
+			<label>$INFO[Window(Home).Property(animate.cw.source)]</label>
+			<visible>Control.HasFocus(9122)</visible>
 		</control>
 		</control>
 		<control type="group">

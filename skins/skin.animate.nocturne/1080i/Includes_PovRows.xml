@@ -427,7 +427,7 @@
 			<left>0</left><top>0</top><width>5</width><height>1</height>
 			<orientation>horizontal</orientation>
 			<itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/>
-			<content target="videos">plugin://plugin.video.pov/?mode=build_movie_list&amp;action=in_progress_movies</content>
+			<content target="videos">plugin://plugin.video.animate.helper/?mode=build_movie_list&amp;action=in_progress_movies&amp;cw=$INFO[Window(Home).Property(animate.cw.id)]</content>
 		</control>
 		<control type="list" id="9411">
 			<visible>Control.IsVisible(9401) + !Container(9401).IsUpdating</visible>
@@ -636,7 +636,7 @@
 					<onfocus>SetProperty(nocturne.slot,pv_0_b,home)</onfocus>
 					<onfocus>SetProperty(nocturne.povg,0,home)</onfocus>
 					<onclick>SetProperty(nocturne.povreturn,9609,home)</onclick>
-					<onclick>ActivateWindow(Videos,"plugin://plugin.video.pov/?mode=build_movie_list&amp;action=in_progress_movies",return)</onclick>
+					<onclick>ActivateWindow(Videos,"plugin://plugin.video.animate.helper/?mode=build_movie_list&amp;action=in_progress_movies&amp;cw=$INFO[Window(Home).Property(animate.cw.id)]",return)</onclick>
 					<onup condition="!String.IsEmpty(Container(9401).ListItemAbsolute(0).Label)">9608</onup>
 					<onup condition="!String.IsEmpty(Container(9401).ListItemAbsolute(1).Label)">9601</onup>
 					<onup condition="!!String.IsEmpty(Container(9401).ListItemAbsolute(1).Label)">9609</onup>

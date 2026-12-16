@@ -2,6 +2,8 @@
 - Six Degrees Custom's fixes go back into POV after it updates itself (pov_inject.py), within a few seconds and before
   anything can be played: an update replaces POV's router.py. Checking is one small file read.
 - Home's collections are kept in step with Xperience (hub_live.py): at startup, every 3 hours, and when the link changes.
+- Window(Home) animate.cw.source / animate.cw.id say where Continue Watching comes from (watching.py), for the skins'
+  setting row and their Continue Watching rows: it follows POV's own setting until one is chosen.
 """
 import time
 
@@ -10,6 +12,7 @@ import xbmc
 import hub
 import hub_live
 import pov_inject
+import watching
 
 EVERY = 3 * 3600
 
@@ -27,6 +30,10 @@ try:
 except Exception as e:
     xbmc.log(f"Grid helper: live collections ({e})", xbmc.LOGWARNING)
 while True:
+    try:
+        watching.publish()
+    except Exception as e:
+        xbmc.log(f"Grid helper: Continue Watching source not shown ({e})", xbmc.LOGWARNING)
     try:
         for done in pov_inject.patch():
             xbmc.log(f"Grid helper: POV {done}", xbmc.LOGINFO)

@@ -30,6 +30,21 @@ Installing a skin also installs:
 
 POV still needs setting up after it installs (its own settings: accounts, scrapers), as it would on its own.
 
+### Continue Watching: Trakt, MDBList or WeTrakr
+
+Every skin has **Skin settings → Continue Watching from**: **Trakt**, **MDBList**, **WeTrakr** or **POV (this
+device)**. Until you choose, it follows POV's own Watched Status Provider.
+
+- **Trakt / MDBList**: POV saves your progress there and Continue Watching reads it back. Choosing one also sets POV
+  to it, and offers POV's sign-in if you aren't signed in yet.
+- **WeTrakr**: needs the [WeTrakr Scrobbler](https://github.com/wetrakr/wetrakr-kodi/releases) add-on (install its zip,
+  then pair it; the setting offers the pairing). It records everything Kodi plays, POV's streams included - leave its
+  "Only scrobble Kodi library files" off.
+- **POV (this device)**: POV's own records, on this box only.
+
+Six Degrees shows paused films and episodes and Next Up on Home. Passe-partout's Continue watching (Films) and Next up
+(Series) rows, and Nocturne's On the easel and in-progress shows, follow the same choice.
+
 Every push to `main` publishes new versions (`1.0.<build number>`) of all add-ons, and Kodi picks them up with its
 normal add-on updates. Don't install from GitHub's **Code → Download ZIP** or a folder of this repo: the `addon.xml`
 files here say `1.0.0`; only the repository's zips carry the real version.

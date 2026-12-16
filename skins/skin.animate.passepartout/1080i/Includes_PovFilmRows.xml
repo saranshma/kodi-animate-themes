@@ -397,7 +397,7 @@
 			<ondown>9702</ondown>
 			<onleft>noop</onleft>
 			<onright>SetProperty(pp.rowreturn,9701,home)</onright>
-			<onright>SetProperty(pp.grid.base,plugin://plugin.video.animate.helper/?mode=build_movie_list&amp;action=in_progress_movies,home)</onright>
+			<onright>SetProperty(pp.grid.base,plugin://plugin.video.animate.helper/?mode=build_movie_list&amp;action=in_progress_movies&amp;cw=$INFO[Window(Home).Property(animate.cw.id)],home)</onright>
 			<onright>SetProperty(pp.grid.title,Continue watching,home)</onright>
 			<onright>SetProperty(pp.grid.page,1,home)</onright>
 			<onright>ActivateWindow(1158)</onright>
@@ -406,7 +406,7 @@
 			<onfocus>SetProperty(TMDbHelper.WidgetContainer,9701,home)</onfocus>
 			<onfocus>SetProperty(TMDbHelper.Colors.SourceImage,Art(poster)|Art(thumb)|Art(fanart),home)</onfocus>
 			<onclick condition="[String.Contains(ListItem.FileNameAndPath,new_page) | String.StartsWith(ListItem.Label,Next Page)]">SetProperty(pp.rowreturn,9701,home)</onclick>
-			<onclick condition="[String.Contains(ListItem.FileNameAndPath,new_page) | String.StartsWith(ListItem.Label,Next Page)]">SetProperty(pp.grid.base,plugin://plugin.video.animate.helper/?mode=build_movie_list&amp;action=in_progress_movies,home)</onclick>
+			<onclick condition="[String.Contains(ListItem.FileNameAndPath,new_page) | String.StartsWith(ListItem.Label,Next Page)]">SetProperty(pp.grid.base,plugin://plugin.video.animate.helper/?mode=build_movie_list&amp;action=in_progress_movies&amp;cw=$INFO[Window(Home).Property(animate.cw.id)],home)</onclick>
 			<onclick condition="[String.Contains(ListItem.FileNameAndPath,new_page) | String.StartsWith(ListItem.Label,Next Page)]">SetProperty(pp.grid.title,Continue watching,home)</onclick>
 			<onclick condition="[String.Contains(ListItem.FileNameAndPath,new_page) | String.StartsWith(ListItem.Label,Next Page)]">SetProperty(pp.grid.page,1,home)</onclick>
 			<onclick condition="[String.Contains(ListItem.FileNameAndPath,new_page) | String.StartsWith(ListItem.Label,Next Page)]">ActivateWindow(1158)</onclick>
@@ -457,7 +457,7 @@
 					</control>
 				</control>
 			</focusedlayout>
-			<content target="videos" limit="21">plugin://plugin.video.pov/?mode=build_movie_list&amp;action=in_progress_movies</content>
+			<content target="videos" limit="21">plugin://plugin.video.animate.helper/?mode=build_movie_list&amp;action=in_progress_movies&amp;cw=$INFO[Window(Home).Property(animate.cw.id)]</content>
 		</control>
 		<!-- 1: Trending this week -->
 		<control type="fixedlist" id="9702">

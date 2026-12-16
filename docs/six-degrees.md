@@ -37,9 +37,12 @@ own size, lays out text-width buttons at 2x and shrinks them 50%, keeps one set 
 of any rounded shape still drawn soft - new UI should leave that list empty. The OSD's Player stats page
 (`tools/make_sd_stats.py`) shows live numbers that `scripts/stats.py` reads from the box while it is open: the
 decoder's bitrate over the last minute, frames and drops, the HDMI output and what the TV supports, Wi-Fi and the
-system. Home's Continue Watching line (`hub.continue_items`) is your Trakt playback progress - films and episodes
-stopped part-way, which drop off once watched (80 %) - and Next Up: the next unwatched episode of each show watched in
-the last 60 days (Trakt's progress; shows hidden from progress on Trakt are left out). POV's Up Next pop-up is a card in
+system. Home's Continue Watching line (`hub.continue_items`) comes from the service chosen in Skin settings →
+Continue Watching from (`addons/plugin.video.animate.helper/watching.py`): Trakt, MDBList, WeTrakr or POV on this
+device. It is your playback progress there - films and episodes stopped part-way, which drop off once watched (80 %) -
+and Next Up: the next aired, unwatched episode of each show watched in the last 60 days (Trakt's own progress; for
+MDBList and POV worked out from the last episode watched and TMDb's seasons; WeTrakr's Next Episodes; shows hidden or
+dropped there are left out). POV's Up Next pop-up is a card in
 the bottom-right corner (`1080i/episodes.xml`): the next episode's still and name; Play now goes on to it, Stop (or the
 remote's Stop) ends the episode and goes to Home, Back hides the card and lets the episode end with nothing after it;
 an ignored countdown goes on to the next episode. `tools/make_sd_4k.py` also applies two rules to every screen:

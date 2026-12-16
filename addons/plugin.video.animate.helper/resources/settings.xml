@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <!-- Six Degrees Custom's Home tab: the user's Xperience catalog add-on (plugin.video.animate.helper/hub.py). The link carries
-     the user's token: it is masked here and stays in this add-on's settings on the box. -->
+     the user's token: it is masked here and stays in this add-on's settings on the box.
+     Continue Watching's source (watching.py), for every skin: trakt | mdblist | wetrakr | pov; empty = as POV is set. -->
 <settings>
+	<category label="Continue Watching">
+		<setting id="cw_source" type="text" default="" visible="false" />
+		<setting label="Choose where Continue Watching comes from (Trakt, MDBList, WeTrakr or POV)" type="action" action="RunPlugin(plugin://plugin.video.animate.helper/?mode=cw_source)" />
+	</category>
 	<category label="Six Degrees Home">
 		<setting label="Xperience (your Nuvio collections)" type="lsep" />
 		<setting id="xperience_url" label="Xperience link" type="text" option="hidden" default="" />

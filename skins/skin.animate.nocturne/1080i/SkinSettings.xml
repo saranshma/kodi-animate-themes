@@ -530,7 +530,7 @@
 				<texturefocus />
 				<label>$LOCALIZE[31058]</label>
 				<onup>9507</onup>
-				<ondown>9509</ondown>
+				<ondown>9510</ondown>
 				<onright>SetProperty(nocturne.refocus,9508,home)</onright>
 				<onright>Skin.ToggleSetting(nocturne.reducemotion)</onright>
 				<onright>ReloadSkin()</onright>
@@ -571,10 +571,75 @@
 				<texture colordiffuse="1adcbe8c">common/white.png</texture>
 			</control>
 		</control>
+		<!-- custom: where Continue watching comes from (the helper: watching.py; Trakt / MDBList / WeTrakr / POV) -->
+		<control type="group">
+			<left>96</left>
+			<top>868</top>
+			<control type="image">
+				<left>-40</left>
+				<top>0</top>
+				<width>1080</width>
+				<height>76</height>
+				<texture border="64,0,64,0" colordiffuse="light">noc/glow_bar.png</texture>
+				<visible>Control.HasFocus(9510)</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>22</top>
+				<width>3</width>
+				<height>32</height>
+				<texture>noc/tick.png</texture>
+				<visible>Control.HasFocus(9510)</visible>
+			</control>
+			<control type="button" id="9510">
+				<left>0</left>
+				<top>0</top>
+				<width>1000</width>
+				<height>76</height>
+				<font>sans_26</font>
+				<textoffsetx>28</textoffsetx>
+				<textcolor>b8e2d0b4</textcolor>
+				<focusedcolor>text_lit</focusedcolor>
+				<texturefocus />
+				<label>Continue watching from</label>
+				<onup>9508</onup>
+				<ondown>9509</ondown>
+				<onclick>RunPlugin(plugin://plugin.video.animate.helper/?mode=cw_source)</onclick>
+			</control>
+			<control type="label">
+				<left>560</left>
+				<top>0</top>
+				<width>420</width>
+				<height>76</height>
+				<align>right</align>
+				<font>caps_22</font>
+				<textcolor>8cc8b8a0</textcolor>
+				<label>$INFO[Window(Home).Property(animate.cw.source)]</label>
+				<visible>!Control.HasFocus(9510)</visible>
+			</control>
+			<control type="label">
+				<left>560</left>
+				<top>0</top>
+				<width>420</width>
+				<height>76</height>
+				<align>right</align>
+				<font>caps_22</font>
+				<textcolor>fff4e6cf</textcolor>
+				<label>$INFO[Window(Home).Property(animate.cw.source)]</label>
+				<visible>Control.HasFocus(9510)</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>79</top>
+				<width>1000</width>
+				<height>1</height>
+				<texture colordiffuse="1adcbe8c">common/white.png</texture>
+			</control>
+		</control>
 		<!-- restore: OK arms, OK again resets every Nocturne setting -->
 		<control type="group">
 			<left>96</left>
-			<top>892</top>
+			<top>976</top>
 			<control type="button" id="9509">
 				<left>0</left>
 				<top>0</top>
@@ -587,7 +652,7 @@
 				<texturenofocus border="26,0,26,0">noc/plaque_dim.png</texturenofocus>
 				<texturefocus border="26,0,26,0">noc/plaque.png</texturefocus>
 				<label>$VAR[SkinSet_ResetLabel]</label>
-				<onup>9508</onup>
+				<onup>9510</onup>
 				<ondown condition="!String.IsEqual(Window(Home).Property(nocturne.cmtab),1)">9515</ondown>
 				<ondown condition="String.IsEqual(Window(Home).Property(nocturne.cmtab),1)">9518</ondown>
 				<onunfocus>ClearProperty(nocturne.resetarmed,home)</onunfocus>

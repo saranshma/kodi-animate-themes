@@ -50,9 +50,16 @@ def mlist(action):
     return f"{POV}?mode=build_movie_list&action={action}"
 
 
+def cwlist(action):
+    """Continue watching: through the helper, from the service chosen in Skin settings (watching.py); cw= changes
+    with that choice, so the row loads again"""
+    return (f"plugin://plugin.video.animate.helper/?mode=build_movie_list&action={action}"
+            "&cw=$INFO[Window(Home).Property(animate.cw.id)]")
+
+
 # (title, meta, view-all url, has data list, cards [(label, url)] when there is no data list)
 FILMS = [
-    ("On the easel", "continue watching", mlist("in_progress_movies"), True, None),
+    ("On the easel", "continue watching", cwlist("in_progress_movies"), True, None),
     ("Trending this week", "TMDb", mlist("tmdb_movies_trending"), True, None),
     ("Popular", "TMDb", mlist("tmdb_movies_popular"), True, None),
     ("Latest releases", "digital & disc", mlist("tmdb_movies_latest_releases"), True, None),

@@ -314,7 +314,8 @@ def sd_hub(handle, params):
 
 
 def sd_continue(handle, params):
-    """Home's Continue Watching line: Trakt's paused playback and Next Up (hub.continue_items); marks sd.loaded.continue"""
+    """Home's Continue Watching line: paused playback and Next Up from the chosen service (hub.continue_items,
+    watching.py); marks sd.loaded.continue"""
     import hub
     import xbmcgui
     try:
@@ -411,15 +412,28 @@ def sd_xp_check(handle, params):
         xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
 
 
+def cw_source(handle, params):
+    """Skin settings -> Continue Watching from (every skin; RunPlugin): Trakt / MDBList / WeTrakr / POV (watching.py)"""
+    import watching
+    watching.pick()
+    if handle >= 0:
+        xbmcplugin.endOfDirectory(handle, succeeded=False)
+
+
 SD_ROUTES = {"sd_station": sd_station, "sd_line": sd_line, "sd_surprise": sd_surprise, "sd_cat": sd_cat,
              "sd_hub": sd_hub, "sd_xp_check": sd_xp_check, "sd_go": sd_go,
              "sd_continue": sd_continue, "sd_search": sd_search,
-             "sd_series": sd_series, "sd_seasons": sd_seasons, "sd_episodes": sd_episodes}
+             "sd_series": sd_series, "sd_seasons": sd_seasons, "sd_episodes": sd_episodes,
+             "cw_source": cw_source}
 
 ROUTES = {
     "build_movie_list": ("menus.movies", "Menu"),
     "build_tvshow_list": ("menus.tvshows", "Menu"),
+    "build_next_episode": ("menus.episodes", "Menu"),     # Passe-partout's Next up (POV's Next episodes)
 }
+# POV's lists that are Continue Watching in Passe-partout and Nocturne: with WeTrakr chosen, they show WeTrakr's
+# (watching.feed_pov); the skins add &cw=<source> to their paths so a new choice loads them again
+CW_LISTS = {"in_progress_movies", "in_progress_tvshows"}
 
 params = dict(parse_qsl(sys.argv[2][1:]))
 PARAMS.update(params)
@@ -434,6 +448,12 @@ if is_tv():
 if params.get("query"):   # Six Degrees Custom's search passes its URL-encoded query in JSON quotes
     params["query"] = params["query"].strip().strip('"')
 route = ROUTES.get(params.get("mode"))
+try:    # every call: WeTrakr's in POV's Continue Watching lists, POV's own everywhere else (this Python is kept)
+    import watching
+    watching.feed_pov(bool(route) and (params.get("action") in CW_LISTS or params.get("mode") == "build_next_episode")
+                      and watching.chosen() == "wetrakr")
+except Exception as e:
+    xbmc.log(f"Grid helper: Continue Watching source not applied ({e})", xbmc.LOGWARNING)
 if params.get("mode") in SD_ROUTES:
     SD_ROUTES[params["mode"]](int(sys.argv[1]), params)
 elif route:

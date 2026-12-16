@@ -319,7 +319,7 @@
 			<scrolltime>0</scrolltime>
 			<itemlayout width="1" height="1"><control type="image"><left>0</left><top>0</top><width>1</width><height>1</height><texture background="true">$INFO[ListItem.Art(poster)]</texture></control></itemlayout>
 			<focusedlayout width="1" height="1"><control type="image"><left>0</left><top>0</top><width>1</width><height>1</height><texture background="true">$INFO[ListItem.Art(poster)]</texture></control></focusedlayout>
-			<content target="videos">plugin://plugin.video.pov/?mode=build_tvshow_list&amp;action=in_progress_tvshows</content>
+			<content target="videos">plugin://plugin.video.animate.helper/?mode=build_tvshow_list&amp;action=in_progress_tvshows&amp;cw=$INFO[Window(Home).Property(animate.cw.id)]</content>
 		</control>
 		<control type="list" id="9212">
 			<left>0</left>
