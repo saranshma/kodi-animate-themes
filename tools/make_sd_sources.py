@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate POV's source picker and loading screen in Six Degrees' own look (skin.sixdegrees.custom).
+"""Generate POV's source picker and loading screen in Six Degrees' own look (skin.animate.sixdegrees).
 
 POV opens these with xbmcgui.WindowXMLDialog("sources_results.xml" / "progress_media.xml", <POV's folder>): Kodi
 looks for a file of that name in the active skin first, so the skin's copies replace POV's. The ids and window
@@ -26,8 +26,8 @@ from xml.sax.saxutils import escape as X
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_pp_sources import BADGES  # noqa: E402  (same matching on POV's details line / release name)
 
-OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i"
-LOGOS = "special://profile/addon_data/skin.sixdegrees.custom/badges/"
+OUT = Path(__file__).resolve().parent.parent / "skins/skin.animate.sixdegrees/1080i"
+LOGOS = "special://profile/addon_data/skin.animate.sixdegrees/badges/"
 
 
 def C(name):
@@ -178,7 +178,7 @@ def caption(text):
 
 def facts(text, ep=None, rest_on_ep=True):
     """the line under the title; for an episode (ep: the properties' prefix, e.g. "Window.Property(tikiskins.sd", set
-    by plugin.video.ppgrid/sd_pov_hooks.py) it starts with the episode - "S6 E5  ·  Jaipur Aviv" - and the rest follows
+    by plugin.video.animate.helper/sd_pov_hooks.py) it starts with the episode - "S6 E5  ·  Jaipur Aviv" - and the rest follows
     in grey (rest_on_ep) or goes"""
     plain = (f'\t\t<control type="label"><left>480</left><top>308</top><width>1376</width><height>40</height><font>semi_26</font>'
              f'<textcolor>{C("ink")}</textcolor><label>{text}</label>{"" if not ep else f"<visible>String.IsEmpty({ep}.episode))</visible>"}</control>')
@@ -218,7 +218,7 @@ MORPH = ("[String.IsEqual(Window(Home).Property(pp.play),1) | String.IsEqual(Win
          " | Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)] + !Player.HasMedia"
          # only over the station page: played from elsewhere (Home's Continue Watching), POV's windows draw themselves
          " + Window.IsVisible(movieinformation)"
-         # backed out of the copies list (plugin.video.ppgrid/sd_pov_hooks.py): the way back shows no loading view
+         # backed out of the copies list (plugin.video.animate.helper/sd_pov_hooks.py): the way back shows no loading view
          " + String.IsEmpty(Window(Home).Property(sd.pov.back))")
 
 

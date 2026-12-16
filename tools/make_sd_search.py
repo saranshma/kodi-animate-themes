@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Six Degrees Custom's Search: skin.sixdegrees.custom/1080i/Custom_1150_Search.xml + Includes_Search.xml
+"""Six Degrees Custom's Search: skin.animate.sixdegrees/1080i/Custom_1150_Search.xml + Includes_Search.xml
 
 Someone opening Search has a title in mind, so the page is the query, a keyboard to type it and what matches it,
 all on one screen: typing and browsing side by side, never a keyboard over the results.
@@ -33,7 +33,7 @@ Ids: 9300 keys, 9310 Space (9311) / Delete (9312), 9095 the encoder, 9105 the so
 """
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i"
+OUT = Path(__file__).resolve().parent.parent / "skins/skin.animate.sixdegrees/1080i"
 LEFT, WIDTH = 64, 1792
 PW, PH, GAP = 140, 210, 24            # posters 2:3
 ITEM_W, TOP_PAD, CAP = PW + GAP, 24, 70
@@ -329,7 +329,7 @@ def includes():
            '\t</variable>']
     for cid, name, media, y in ROWS:
         out += [f'\t<variable name="Search_Path_{media}">',
-                f'\t\t<value condition="{HAS_QUERY} + !String.IsEmpty({ENC})">plugin://plugin.video.ppgrid/?mode=sd_search&amp;media={media}&amp;query=$INFO[{ENC}]</value>',
+                f'\t\t<value condition="{HAS_QUERY} + !String.IsEmpty({ENC})">plugin://plugin.video.animate.helper/?mode=sd_search&amp;media={media}&amp;query=$INFO[{ENC}]</value>',
                 '\t</variable>']
     for key, var in (("by", 2), ("order", 3)):
         out.append(f'\t<variable name="Search_Sort{key.title()}">')

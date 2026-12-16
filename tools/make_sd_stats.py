@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Six Degrees Custom's Player stats page: skin.sixdegrees.custom/1080i/DialogPlayerProcessInfo.xml
+"""Six Degrees Custom's Player stats page: skin.animate.sixdegrees/1080i/DialogPlayerProcessInfo.xml
 
     PLAYER · STATS FOR NERDS                                                         ● LIVE
     Resident Evil
@@ -19,7 +19,7 @@ Run from the repo root:  python3 tools/make_sd_stats.py
 """
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i/DialogPlayerProcessInfo.xml"
+OUT = Path(__file__).resolve().parent.parent / "skins/skin.animate.sixdegrees/1080i/DialogPlayerProcessInfo.xml"
 P = "Window(Home).Property(sd.st.{})"
 BARS, LEVELS = 60, 12
 GRAPH_X, GRAPH_R, GRAPH_BOTTOM, GRAPH_H = 560, 1856, 330, 120

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Six Degrees Custom's Home: skin.sixdegrees.custom/1080i/Includes_HomeLines.xml
+"""Six Degrees Custom's Home: skin.animate.sixdegrees/1080i/Includes_HomeLines.xml
 
     Home · Movies · Series                    (Home_Tabs: the tabs switch as the focus lands on them)
     ●  Trending this week                     the active line: its films, the big name and the preview below
@@ -29,8 +29,8 @@ Run from the repo root:  python3 tools/make_sd_home.py
 """
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i/Includes_HomeLines.xml"
-HELPER = "plugin://plugin.video.ppgrid/?home=1&amp;"
+OUT = Path(__file__).resolve().parent.parent / "skins/skin.animate.sixdegrees/1080i/Includes_HomeLines.xml"
+HELPER = "plugin://plugin.video.animate.helper/?home=1&amp;"
 SECTION = "Window(Home).Property(sixdegrees.section)"
 # Continue Watching lives on Home's Home tab only (tools/make_sd_hub.py: Trakt's paused films / episodes, Next Up)
 MOVIE_LINES = [  # (name, helper query, colour, See all)
@@ -125,7 +125,7 @@ def board(only=None):
             if not seeall or (only and only != (k[0], n)):
                 continue
             c = f"!{t}" if only else f"!{t} + {is_line(k, n)}"
-            out += [f'<onclick condition="{c}">SetProperty(pp.grid.base,plugin://plugin.video.ppgrid/?{q},home)</onclick>',
+            out += [f'<onclick condition="{c}">SetProperty(pp.grid.base,plugin://plugin.video.animate.helper/?{q},home)</onclick>',
                     f'<onclick condition="{c}">SetProperty(pp.grid.title,{name},home)</onclick>',
                     f'<onclick condition="{c}">SetProperty(sd.grid.colour,$VAR[C_{col}],home)</onclick>',
                     f'<onclick condition="{c}">SetProperty(pp.grid.page,1,home)</onclick>',

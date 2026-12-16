@@ -8,7 +8,7 @@ colour params, variable values and [COLOR x] label markup - in the skin XML and 
 and writes the C_* variables to 1080i/Includes_Night.xml. Safe to run again (already-converted uses are left).
 
   python3 tools/night_colors.py                       Passe-partout Custom (Skin setting pp.night)
-  python3 tools/night_colors.py skin.sixdegrees.custom Six Degrees Custom (Skin setting sd.night)
+  python3 tools/night_colors.py skin.animate.sixdegrees Six Degrees Custom (Skin setting sd.night)
 
 Passe-partout: the placard textures are a dark fill over a soft shadow, and a colordiffuse can only darken -
 and Kodi buttons take no variables in texture paths. So the tool bakes media/pp/<name>_w.png (white fill, black
@@ -25,12 +25,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KEEP = {"white", "black", "clear"}          # the same by day and night
 SKINS = {
-    "skin.passepartout.custom": {
+    "skin.animate.passepartout": {
         "night": "Skin.HasSetting(pp.night)",
         "generators": ("make_pp_film_rows.py", "make_pp_grid.py", "make_pp_sources.py"),
         "placards": True, "white": False,
     },
-    "skin.sixdegrees.custom": {
+    "skin.animate.sixdegrees": {
         "night": "Skin.HasSetting(sd.night)",
         "generators": ("make_sd_sources.py", "make_sd_grid.py"),
         "placards": False, "white": True,
@@ -91,8 +91,8 @@ def bake_placards(skin):
 
 
 def main():
-    skin_id = sys.argv[1] if len(sys.argv) > 1 else "skin.passepartout.custom"
-    cfg, skin = SKINS[skin_id], ROOT / skin_id
+    skin_id = sys.argv[1] if len(sys.argv) > 1 else "skin.animate.passepartout"
+    cfg, skin = SKINS[skin_id], ROOT / "skins" / skin_id
     ns = names(skin)
     files = sorted((skin / "1080i").glob("*.xml")) + [ROOT / f"tools/{p}" for p in cfg["generators"]]
     for f in files:

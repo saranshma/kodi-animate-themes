@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Six Degrees Custom's map: the four lines show in order - up, right, down, left - an empty line skipped
-(skin.sixdegrees.custom/1080i/Includes_Map.xml, edited in place; it is safe to run again).
+(skin.animate.sixdegrees/1080i/Includes_Map.xml, edited in place; it is safe to run again).
 
 The lines load one after another (each waits for sd.loaded of the one before, Map_Path*), but now that a line loads in
 a tenth of a second they arrived close together and showed as each came in, in no clear order. Now a line shows only
@@ -12,7 +12,7 @@ Run from the repo root:  python3 tools/make_sd_map_order.py   (then tools/make_s
 import re
 from pathlib import Path
 
-MAP = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i/Includes_Map.xml"
+MAP = Path(__file__).resolve().parent.parent / "skins/skin.animate.sixdegrees/1080i/Includes_Map.xml"
 ORDER = ["up", "right", "down", "left"]
 MARK = "<!-- order: tools/make_sd_map_order.py -->"
 

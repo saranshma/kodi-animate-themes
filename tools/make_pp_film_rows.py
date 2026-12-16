@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate skin.passepartout.custom/1080i/Includes_PovFilmRows.xml: Home > Films > Down from the exhibition.
+"""Generate skin.animate.passepartout/1080i/Includes_PovFilmRows.xml: Home > Films > Down from the exhibition.
 
 One POV list at a time, hung like the library's "The hang" (view 500): a row of prints, the focused one large
 with its caption. Up / Down move between lists (Up from the first goes back to the exhibition); the list names
@@ -16,7 +16,7 @@ Run from the repo root:  python3 tools/make_pp_film_rows.py
 from pathlib import Path
 from xml.sax.saxutils import escape as X
 
-OUT = Path(__file__).resolve().parent.parent / "skin.passepartout.custom/1080i/Includes_PovFilmRows.xml"
+OUT = Path(__file__).resolve().parent.parent / "skins/skin.animate.passepartout/1080i/Includes_PovFilmRows.xml"
 POV = "plugin://plugin.video.pov/?mode=build_movie_list&action="
 
 # (title, POV action, may be empty)
@@ -53,7 +53,7 @@ def url(i):
 
 def grid_url(i):
     """View all: the same list from the grid helper (small posters, 20 a page)."""
-    return "plugin://plugin.video.ppgrid/?mode=build_movie_list&action=" + ROWS[i][1]
+    return "plugin://plugin.video.animate.helper/?mode=build_movie_list&action=" + ROWS[i][1]
 
 
 def loaded(i):

@@ -4,7 +4,7 @@
   dist/
     addons.xml, addons.xml.md5
     index.html                                   (Kodi can browse it as a file source)
-    repository.nocturne.custom.zip                (install this once: "Install from zip file"; no version in
+    repository.animate.themes.zip                (install this once: "Install from zip file"; no version in
                                                   the name, so nobody mistakes it for an old build)
     <addon id>/<addon id>-<ver>.zip              (what Kodi downloads to install / update)
 
@@ -22,13 +22,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-ADDONS = ["skin.nocturne.custom", "skin.passepartout.custom", "skin.sixdegrees.custom", "plugin.video.ppgrid", "repository.nocturne.custom"]
+# every add-on folder (skins/*, addons/*); a folder's name is its add-on id
+FOLDERS = {p.name: p for p in sorted((ROOT / "skins").iterdir()) + sorted((ROOT / "addons").iterdir())
+           if (p / "addon.xml").is_file()}
+ADDONS = list(FOLDERS)
 SKIP = {".DS_Store"}
 VERSION_RE = re.compile(r'(<addon\b[^>]*\bversion=")([^"]+)(")')
 
 
 def addon_xml(addon, build):
-    text = (ROOT / addon / "addon.xml").read_text(encoding="utf-8")
+    text = (FOLDERS[addon] / "addon.xml").read_text(encoding="utf-8")
     if build:
         base = VERSION_RE.search(text).group(2).split(".")
         text = VERSION_RE.sub(lambda m: f"{m.group(1)}{base[0]}.{base[1]}.{build}{m.group(3)}", text, count=1)
@@ -39,10 +42,10 @@ def zip_addon(addon, text, version):
     out = DIST / addon / f"{addon}-{version}.zip"
     out.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        for path in sorted((ROOT / addon).rglob("*")):
+        for path in sorted(FOLDERS[addon].rglob("*")):
             if path.is_dir() or path.name in SKIP:
                 continue
-            rel = path.relative_to(ROOT)
+            rel = path.relative_to(FOLDERS[addon].parent)
             if rel.as_posix() == f"{addon}/addon.xml":
                 z.writestr(rel.as_posix(), text)
             else:
@@ -59,7 +62,7 @@ def main():
         text, version = addon_xml(addon, build)
         out = zip_addon(addon, text, version)
         for asset in ("icon.png", "resources/icon.png", "resources/fanart.jpg"):
-            src = ROOT / addon / asset
+            src = FOLDERS[addon] / asset
             if src.exists():
                 shutil.copy(src, out.parent / Path(asset).name)
         entries.append(re.sub(r"^<\?xml[^>]*\?>\s*", "", text).strip())

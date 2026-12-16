@@ -1,0 +1,34 @@
+#!/bin/sh
+# Sync the skin to the CoreELEC box and restart Kodi (for testing; releases go through GitHub -> the Kodi repo).
+# Restart, not ReloadSkin(): reloading the skin while an add-on's Python is running (e.g. POV still scraping)
+# crashes Kodi 22 RC.
+# Usage: tools/deploy.sh [skin id]   (default skin.animate.nocturne; the box: KODI_HOST, or its address in local/kodi_host, which git ignores)
+set -e
+SKIN="${1:-skin.animate.nocturne}"
+cd "$(dirname "$0")/.."   # the repo root: the skins are in skins/
+[ -d "skins/$SKIN" ] || { echo "No skin skins/$SKIN" >&2; exit 1; }
+HOST="${KODI_HOST:-$(cat local/kodi_host 2>/dev/null || true)}"
+[ -n "$HOST" ] || { echo "Which box? Set KODI_HOST, or put its address in local/kodi_host" >&2; exit 1; }
+
+# A test copy is labelled just above the published version (1.0.6 -> 1.0.6.1): Kodi's add-on updates would
+# otherwise replace a "1.0.0" test copy with the published one, and the next release still replaces this.
+PUB=$(curl -fsS --max-time 10 https://saranshma.github.io/kodi-animate-themes/addons.xml 2>/dev/null \
+      | grep -o "<addon id=\"$SKIN\"[^>]*version=\"[^\"]*\"" | sed 's/.*version="\([^"]*\)"/\1/')
+TMP=$(mktemp -d)
+rsync -a --exclude '.DS_Store' "skins/$SKIN/" "$TMP/$SKIN/"
+if [ -n "$PUB" ]; then
+  sed -i.bak "s/\(<addon id=\"$SKIN\"[^>]*version=\"\)[^\"]*\"/\1$PUB.1\"/" "$TMP/$SKIN/addon.xml" && rm -f "$TMP/$SKIN/addon.xml.bak"
+fi
+rsync -a --delete "$TMP/$SKIN/" "root@$HOST:/storage/.kodi/addons/$SKIN/"
+rm -rf "$TMP"
+[ -d "skins/$SKIN/keymaps" ] && rsync -a "skins/$SKIN/keymaps/" "root@$HOST:/storage/.kodi/userdata/keymaps/"
+# only the deployed skin's keymaps (as its scripts/install_keymap.py keeps them): Passe-partout's OK router opens its
+# window 1160, which in Six Degrees is the map
+case "$SKIN" in
+  skin.animate.sixdegrees) ssh -o BatchMode=yes "root@$HOST" 'rm -f /storage/.kodi/userdata/keymaps/nocturne_ok.xml' ;;
+  skin.animate.passepartout) ssh -o BatchMode=yes "root@$HOST" 'rm -f /storage/.kodi/userdata/keymaps/sixdegrees_home.xml' ;;
+esac
+# POV loads Six Degrees Custom's fixes (plugin.video.animate.helper/pov_inject.py; the grid helper also checks on every call)
+ssh -o BatchMode=yes "root@$HOST" 'f=/storage/.kodi/addons/plugin.video.animate.helper/pov_inject.py; [ -f $f ] && python3 $f >/dev/null || true'
+ssh -o BatchMode=yes "root@$HOST" 'systemctl restart kodi'
+echo "Deployed $SKIN to $HOST and restarted Kodi."

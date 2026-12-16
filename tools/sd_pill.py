@@ -1,8 +1,8 @@
 """Six Degrees Custom's state pill, shared by Continue Watching (tools/make_sd_hub.py) and the series page's episodes
-(tools/make_sd_series.py): skin.sixdegrees.custom/1080i/Includes_Pill.xml, include SD_StatePill.
+(tools/make_sd_series.py): skin.animate.sixdegrees/1080i/Includes_Pill.xml, include SD_StatePill.
 
     "12m left" / "Next Up"   a white pill as wide as its text (ListItem.Property(left), width in .pillw; the grid
-                             helper measures both: plugin.video.ppgrid/hub.py pill_width)
+                             helper measures both: plugin.video.animate.helper/hub.py pill_width)
     watched                  a white disc with a tick (ListItem.Property(watched) = 1, nothing to say)
     neither                  nothing
 
@@ -12,8 +12,8 @@ One exact, sharp texture per width (tools/make_sd_4k.py draws sd/cwpill_<w>x32_2
 """
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i/Includes_Pill.xml"
-# keep in step with plugin.video.ppgrid/hub.py: PILL_*
+OUT = Path(__file__).resolve().parent.parent / "skins/skin.animate.sixdegrees/1080i/Includes_Pill.xml"
+# keep in step with plugin.video.animate.helper/hub.py: PILL_*
 PILL_MIN, PILL_MAX, PILL_STEP, PILL_H = 96, 240, 4, 32
 FILL, INK, EDGE = "F2FFFFFF", "FF15161A", "38000000"
 

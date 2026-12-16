@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Six Degrees Custom's route bar (the map's journey, top left): skin.sixdegrees.custom/1080i/Includes_Route.xml.
+"""Six Degrees Custom's route bar (the map's journey, top left): skin.animate.sixdegrees/1080i/Includes_Route.xml.
 
     Start  ··· ─○─────────○─────────○───── ( ◉ current )
                 5th        6th       7th
@@ -25,7 +25,7 @@ Run from the repo root:  python3 tools/make_sd_route.py
 """
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i/Includes_Route.xml"
+OUT = Path(__file__).resolve().parent.parent / "skins/skin.animate.sixdegrees/1080i/Includes_Route.xml"
 F = ["dbid", "title", "year", "poster", "dir", "genre", "tmdb", "file", "col"]
 LY = 88                        # the line's centre: level with Options, Index and the clock (their centre, y 88)
 D = [None, 251, 512, 772, 1032]  # slot dots (D4: the current station while selecting)

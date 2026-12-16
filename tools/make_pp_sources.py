@@ -19,7 +19,7 @@ it (static: no scrolling), the title and a museum caption on the right, the sour
 Badges: each source row has fixed badge columns (Kodi lists can't flow images), matched on POV's details line
 (extra_info) and the release name. Kodi's String.Contains is case-insensitive but can't take "+" (HDR10+ is
 matched as HDR10, DD+ from the release name: DDP / EAC3). Text badges by default; with Skin setting
-pp.logobadges the logo badge images in special://profile/addon_data/skin.passepartout.custom/badges/ (installed
+pp.logobadges the logo badge images in special://profile/addon_data/skin.animate.passepartout/badges/ (installed
 on the box only, see tools/make_badges.py) replace them.
 
 Run from the repo root:  python3 tools/make_pp_sources.py
@@ -27,10 +27,10 @@ Run from the repo root:  python3 tools/make_pp_sources.py
 from pathlib import Path
 from xml.sax.saxutils import escape as X
 
-OUT = Path(__file__).resolve().parent.parent / "skin.passepartout.custom/1080i"
+OUT = Path(__file__).resolve().parent.parent / "skins/skin.animate.passepartout/1080i"
 X_ = "ListItem.Property(tikiskins.extra_info)"
 N_ = "ListItem.Property(tikiskins.name)"
-LOGOS = "special://profile/addon_data/skin.passepartout.custom/badges/"
+LOGOS = "special://profile/addon_data/skin.animate.passepartout/badges/"
 
 
 def has(field, *words):

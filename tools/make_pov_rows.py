@@ -25,7 +25,7 @@ import random
 from pathlib import Path
 from xml.sax.saxutils import escape as X
 
-OUT = Path(__file__).resolve().parent.parent / "skin.nocturne.custom/1080i/Includes_PovRows.xml"
+OUT = Path(__file__).resolve().parent.parent / "skins/skin.animate.nocturne/1080i/Includes_PovRows.xml"
 POV = "plugin://plugin.video.pov/"
 
 # ---- screen geometry (1920 x 1080) ------------------------------------------------------------------

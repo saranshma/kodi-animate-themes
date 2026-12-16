@@ -13,14 +13,14 @@ Inputs (tools/data/, made from the export without the add-on's id): xperience_co
 folders -> catalogs + the CDN art; the focus GIFs are left out: Kodi showed them blank,
 and decoded they are ~190 MB each) and xperience_catalog_names.json (the catalogs' generic names, for the tabs).
 Outputs:
-  plugin.video.ppgrid/resources/hub.json            the folders' keys and tabs [type, catalogId, label], for the helper
-  skin.sixdegrees.custom/1080i/Includes_HomeHub.xml Home_HomePage (the lines), Hub_* variables, the grid's tab row
+  plugin.video.animate.helper/resources/hub.json            the folders' keys and tabs [type, catalogId, label], for the helper
+  skin.animate.sixdegrees/1080i/Includes_HomeHub.xml Home_HomePage (the lines), Hub_* variables, the grid's tab row
 The tiles are static: they show at once, without a plugin call. OK on a tile opens the grid (Custom_1158) with the
 folder's catalogs as tabs; each tab is one sd_cat route of the helper (TMDb / Trakt when hub_rules.native() maps it,
 else the user's Xperience add-on). The ten "recently watched" folders are personal: their title, art and tab names
 come from the helper's sd_hub route (once a session, after the Movies line has loaded: one Python at a time).
 
-The building itself is plugin.video.ppgrid/hub_build.py: with the user's own link, the box builds this file again from
+The building itself is plugin.video.animate.helper/hub_build.py: with the user's own link, the box builds this file again from
 their Xperience layout (hub_live.py); this one is what Home shows without a link.
 
 Run from the repo root:  python3 tools/make_sd_hub.py   (then make_sd_home.py, make_sd_grid.py, make_sd_4k.py, and
@@ -32,14 +32,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "plugin.video.ppgrid"))
+sys.path.insert(0, str(ROOT / "addons/plugin.video.animate.helper"))
 import hub_build  # noqa: E402
 from hub_build import COLOURS, build, tab_labels  # noqa: E402
 from hub_rules import native  # noqa: E402
 
 DATA = ROOT / "tools/data"
-SKIN = ROOT / "skin.sixdegrees.custom/1080i"
-OUT_JSON = ROOT / "plugin.video.ppgrid/resources/hub.json"
+SKIN = ROOT / "skins/skin.animate.sixdegrees/1080i"
+OUT_JSON = ROOT / "addons/plugin.video.animate.helper/resources/hub.json"
 def load():
     cols = json.loads((DATA / "xperience_collections.json").read_text())
     names = json.loads((DATA / "xperience_catalog_names.json").read_text())

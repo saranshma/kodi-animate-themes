@@ -51,7 +51,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIN = ROOT / "skin.sixdegrees.custom"
+SKIN = ROOT / "skins/skin.animate.sixdegrees"
 XML = SKIN / "1080i"
 MEDIA = SKIN / "media"
 # border textures redrawn per size (variable-width ones - pills, chips, keys, rr12 badges - are left alone)
@@ -89,7 +89,7 @@ DISCS = {"sd/chip_ring.png": (18, 18, 13, 6.5), "sd/chip_dot.png": (18, 18, 6, 0
 # the arrow badges (a disc with a triangle knocked out), one set for every size: sd/badge_<dir>.png
 BADGE_PX = 160
 SS = 8   # supersampling
-ORIGINALS = "c50175f"   # the last commit with the 1080 textures
+ORIGINALS = "c50175f"   # the last commit with the 1080 textures (the skin's folder was skin.sixdegrees.custom then)
 HIRES = {"sd/box_46x34_fill.png", "sd/box_46x34_o3.png",   # made at 2x already (make_sd_home.py's boxes)
          "sd/chevron_left.png", "sd/chevron_right.png",   # Passe-partout's page chevrons (240 px for 120)
          "sd/badge_up.png", "sd/badge_down.png", "sd/badge_left.png", "sd/badge_right.png",   # drawn by badges()

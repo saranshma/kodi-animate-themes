@@ -3,7 +3,7 @@
 the list a page at a time (Custom_1158_PovGrid.xml + Includes_PovGrid.xml).
 
 The grid's paging is Passe-partout's (tools/make_pp_grid.py: three panels take turns, page n in panel n % 3, the
-next and previous pages loaded one plugin call at a time from the grid helper, plugin.video.ppgrid); only the
+next and previous pages loaded one plugin call at a time from the grid helper, plugin.video.animate.helper); only the
 look is Six Degrees': posters with the skin's rounded mask, an ink frame on the one in focus, the list's line
 colour in the header. OK on a poster opens the station page (Play / board the map from there).
 
@@ -16,8 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_pp_grid as G  # noqa: E402  (paging: role(), path_var(), page_is(), loaded(), full(), PANELS ...)
 import make_sd_hub as H  # noqa: E402  (TABS_MAX: the tab row's buttons)
 
-OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i"
-HELPER = "plugin://plugin.video.ppgrid/?mode=build_movie_list&amp;action="
+OUT = Path(__file__).resolve().parent.parent / "skins/skin.animate.sixdegrees/1080i"
+HELPER = "plugin://plugin.video.animate.helper/?mode=build_movie_list&amp;action="
 LINE_COLOURS = ["l_dir", "l_lead", "l_co", "l_yg", "l_own"]
 LISTS = [
     ("Continue watching", "in_progress_movies"),

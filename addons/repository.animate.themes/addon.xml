@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.animate.themes" name="Animate Themes Repository" version="1.0.0" provider-name="saranshma">
+	<extension point="xbmc.addon.repository" name="Animate Themes Repository">
+		<!-- the skins and their helper (built by tools/build_repo.py, published to GitHub Pages) -->
+		<dir>
+			<info compressed="false">https://saranshma.github.io/kodi-animate-themes/addons.xml</info>
+			<checksum>https://saranshma.github.io/kodi-animate-themes/addons.xml.md5</checksum>
+			<datadir zip="true">https://saranshma.github.io/kodi-animate-themes/</datadir>
+		</dir>
+		<!-- POV (plugin.video.pov), which the helper needs: served by its author's repository (repository.kodifitzwell),
+		     so Kodi installs it with a skin and keeps it updated. TMDb Helper, Skin Variables and Embuary Helper come
+		     from Kodi's own repository. -->
+		<dir minversion="19.0.0">
+			<info compressed="false">https://kodifitzwell.github.io/repo/packages/addons.xml</info>
+			<checksum>https://kodifitzwell.github.io/repo/packages/addons.xml.md5</checksum>
+			<datadir zip="true">https://kodifitzwell.github.io/repo/</datadir>
+		</dir>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">Six Degrees, Passe-partout and Nocturne skins for Kodi, with everything they need.</summary>
+		<description lang="en_GB">Installs and updates the Animate Themes skins - Six Degrees (skin.animate.sixdegrees), Passe-partout (skin.animate.passepartout) and Nocturne (skin.animate.nocturne) - and their helper. Installing a skin also installs what it needs: POV from its author's repository, TMDb Helper and Skin Variables from Kodi's. Built from github.com/saranshma/kodi-animate-themes.</description>
+		<platform>all</platform>
+		<license>GPL-2.0-or-later</license>
+		<source>https://github.com/saranshma/kodi-animate-themes</source>
+		<assets>
+			<icon>icon.png</icon>
+		</assets>
+	</extension>
+</addon>

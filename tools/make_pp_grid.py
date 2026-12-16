@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate skin.passepartout.custom/1080i/Custom_1158_PovGrid.xml: "View all" for a POV list.
+"""Generate skin.animate.passepartout/1080i/Custom_1158_PovGrid.xml: "View all" for a POV list.
 
 The Salon's prints on a 2 x 10 grid, one page (20 titles) at a time, from the grid helper
-(plugin.video.ppgrid: POV's lists with small "gridposter" art and no "Next page" item). Header: POV and Options
+(plugin.video.animate.helper: POV's lists with small "gridposter" art and no "Next page" item). Header: POV and Options
 (the selected film's menu); the list name left, "Page N" right; chevrons at the sides; the caption of the print
 in focus at the bottom.
 
@@ -13,7 +13,7 @@ previous page then loads the new next one while it is hidden. Loading order: the
 then the previous (one plugin call at a time: Kodi 22 RC's Python crashes when calls start together).
 
 Opened from Home's Films rows with
-  SetProperty(pp.grid.base,plugin://plugin.video.ppgrid/?mode=...&action=...,home)
+  SetProperty(pp.grid.base,plugin://plugin.video.animate.helper/?mode=...&action=...,home)
   SetProperty(pp.grid.title,<name>,home) SetProperty(pp.grid.page,1,home) ActivateWindow(1158)
 POV does not tell the skin how many pages a list has: "Page N" only; Right goes on while a page is full (20).
 
@@ -21,7 +21,7 @@ Run from the repo root:  python3 tools/make_pp_grid.py
 """
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "skin.passepartout.custom/1080i/Custom_1158_PovGrid.xml"
+OUT = Path(__file__).resolve().parent.parent / "skins/skin.animate.passepartout/1080i/Custom_1158_PovGrid.xml"
 WIN = 1158
 PANELS = (9780, 9781, 9782)      # page n -> PANELS[n % 3]
 OPTIONS = 9771

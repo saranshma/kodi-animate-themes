@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Logo badges for the source picker, for this box only (not published).
 
-Fetches the badge images used by skin.passepartout.custom's source picker from the "nuvio-minimalist-badges"
+Fetches the badge images used by skin.animate.passepartout's source picker from the "nuvio-minimalist-badges"
 pack (github.com/sweatycab/nuvio-minimalist-badges, white set), converts them to PNG with macOS's sips (Kodi
 can't draw SVG) and writes them to local/badges/ - git-ignored: the pack has no licence and the marks are
 Dolby's / IMAX's / DTS's, so they stay off GitHub and the Kodi repository.
 
 Install on the box (they are drawn when Skin setting pp.logobadges is on; without it, text badges):
   python3 tools/make_badges.py
-  rsync -a local/badges/ root@<box>:/storage/.kodi/userdata/addon_data/skin.passepartout.custom/badges/
+  rsync -a local/badges/ root@<box>:/storage/.kodi/userdata/addon_data/skin.animate.passepartout/badges/
 """
 import subprocess
 import tempfile
